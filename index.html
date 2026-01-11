@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo El Especialista en Atención y Cuidados del Adulto Mayor</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Rol del cuidador del adulto mayor, competencias básicas y principios de dignidad y autonomía.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Fragilidad, dependencia, vínculo cuidador-adulto mayor y dinámicas familiares en el cuidado.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de cuidado domiciliario, comunicación, prevención de riesgos y manejo de conflictos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Valoración integral, apoyo en AVD y AIVD, hogar seguro y fomento de la autonomía.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO 2 – EL ESPECIALISTA EN ATENCIÓN Y CUIDADOS DEL ADULTO MAYOR ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Qué es cuidar',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Cuidar es una acción social para garantizar la supervivencia de personas con dependencia', color: 'green' },
+        { text: 'Cuidar solo significa hacer tareas domésticas básicas', color: 'red' },
+        { text: 'Las personas con dependencia necesitan ayuda para actos esenciales de la vida diaria', color: 'green' },
+        { text: 'El cuidado no tiene impacto emocional en quien cuida', color: 'red' }
+      ],
+      tutor: 'Partí de la definición de cuidado como acción social orientada a personas sin autonomía personal.',
+      explanation: 'El cuidado busca sostener la vida orgánica y social de quienes no pueden realizar solos actividades esenciales.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Perfil',
+      title: 'Perfil del especialista',
+      instruction: 'Selecciona características propias del especialista en cuidados del adulto mayor.',
+      items: [
+        { text: 'Formación específica para cuidar adultos mayores', correct: true },
+        { text: 'Responsabilidad y compromiso con la tarea', correct: true },
+        { text: 'Capacidad de trabajar en equipo interdisciplinario', correct: true },
+        { text: 'Actuar sin aceptar indicaciones de otros profesionales', correct: false }
+      ],
+      tutor: 'El módulo habla de idoneidad, ética y trabajo coordinado.',
+      explanation: 'El especialista requiere conocimientos, habilidades relacionales y disposición a seguir lineamientos profesionales.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vocación',
+      title: 'Vocación y valores',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La tarea exige vocación y gusto por trabajar con personas mayores', color: 'green' },
+        { text: 'El respeto, la tolerancia y la compasión son valores centrales', color: 'green' },
+        { text: 'La empatía es prescindible si se conocen bien las técnicas', color: 'red' },
+        { text: 'La satisfacción por servir ayuda a sostener la tarea en el tiempo', color: 'green' }
+      ],
+      tutor: 'No es solo un trabajo técnico, es un rol profundamente humano.',
+      explanation: 'El módulo destaca valores como respeto, empatía y actitud generosa como base del cuidado.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Profesional / no profesional',
+      title: 'Cuidadores profesionales y no profesionales',
+      instruction: 'Selecciona enunciados correctos.',
+      items: [
+        { text: 'El cuidador profesional tiene formación y recibe remuneración', correct: true },
+        { text: 'El cuidador no profesional suele ser familiar, amigo o voluntario', correct: true },
+        { text: 'Ambos pueden experimentar sobrecarga y estrés', correct: true },
+        { text: 'Solo los profesionales necesitan apoyo y capacitación', correct: false }
+      ],
+      tutor: 'Distinguí la relación laboral de la relación familiar, pero con desafíos comunes.',
+      explanation: 'El cuidado puede ser formal o informal, pero en ambos casos implica gran demanda física y emocional.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Funciones',
+      title: 'Cuatro funciones del especialista',
+      instruction: 'Marca en verde las asociaciones correctas.',
+      items: [
+        { text: 'Prevención: detectar precozmente situaciones de riesgo', color: 'green' },
+        { text: 'Educación: informar al adulto mayor y su familia', color: 'green' },
+        { text: 'Promoción: estimular capacidades y resiliencia', color: 'green' },
+        { text: 'Asistencia: suplantar siempre al adulto mayor sin fomentar autonomía', color: 'red' }
+      ],
+      tutor: 'Recordá las palabras clave: advertencia, información, resiliencia, apoyo.',
+      explanation: 'Prevención, educación, promoción y asistencia organizan el campo de acción del especialista.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Dignidad',
+      title: 'Dignidad y respeto',
+      instruction: 'Selecciona ejemplos de trato digno hacia la persona mayor.',
+      items: [
+        { text: 'Proteger la intimidad durante el aseo', correct: true },
+        { text: 'Cuidar la imagen personal y la forma de vestir', correct: true },
+        { text: 'Evitar sentimientos de exclusión y infantilización', correct: true },
+        { text: 'Decidir todo sin consultar al adulto mayor', correct: false }
+      ],
+      tutor: 'La persona cuidada es titular de derechos, no solo receptora de ayuda.',
+      explanation: 'Dignidad implica reconocer el valor de la persona mayor y respetar su identidad y autonomía.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vínculo',
+      title: 'Vínculo cuidador–adulto mayor',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'El vínculo requiere reconocer al otro como diferente y singular', color: 'green' },
+        { text: 'Empatía y calidez son esenciales en la relación de cuidado', color: 'green' },
+        { text: 'El vínculo debe basarse en el poder del cuidador sobre el adulto', color: 'red' },
+        { text: 'La tarea incluye un encuentro intergeneracional enriquecedor', color: 'green' }
+      ],
+      tutor: 'El vínculo es asimétrico por saberes, no por dominio.',
+      explanation: 'El módulo define vínculo como unión basada en emociones, empatía y respeto mutuo, sin relaciones de poder abusivas.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Distancia óptima',
+      title: 'Distancia óptima',
+      instruction: 'Selecciona enunciados que describen una distancia adecuada.',
+      items: [
+        { text: 'Ni sentirse parte de la familia, ni ser totalmente frío y distante', correct: true },
+        { text: 'Mantener una relación de complementariedad, no de sustitución', correct: true },
+        { text: 'Consultar e informar al adulto sobre los cuidados', correct: true },
+        { text: 'Tener la misma distancia emocional con todos, sin flexibilidad', correct: false }
+      ],
+      tutor: '“Ni muy cerca ni muy lejos” es la consigna del módulo.',
+      explanation: 'La distancia óptima requiere reflexión, autocrítica y ajuste según la situación y la persona.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Confianza',
+      title: 'Construcción de confianza',
+      instruction: 'Marca en verde acciones que favorecen la confianza.',
+      items: [
+        { text: 'Actuar con coherencia y compromiso en el cuidado', color: 'green' },
+        { text: 'Cumplir lo que se promete y ser puntual', color: 'green' },
+        { text: 'Partir de prejuicios sobre las personas mayores', color: 'red' },
+        { text: 'Escuchar sin descalificar las preocupaciones del adulto', color: 'green' }
+      ],
+      tutor: 'Sin confianza, el cuidado se vuelve defensivo y poco efectivo.',
+      explanation: 'La confianza se apoya en actitudes libres de prejuicios, conductas consistentes y comunicación clara.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Escenarios familiares',
+      title: 'Tipos de familias',
+      instruction: 'Selecciona características correctas de los tipos de familia descritos.',
+      items: [
+        { text: 'Familias epileptoides: vínculos pegoteados y sobreprotección', correct: true },
+        { text: 'Familias esquizoides: distancia emocional y tendencia al abandono', correct: true },
+        { text: 'Familias hipocondríacas: centradas en enfermedad y muerte', correct: true },
+        { text: 'Familias adaptadas: roles flexibles y respuestas adecuadas a la nueva situación', correct: true }
+      ],
+      tutor: 'Cada tipo familiar condiciona el lugar del cuidador y del adulto mayor.',
+      explanation: 'La tipología orienta sobre posibles dificultades y recursos en el trabajo con la familia.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Rol',
+      title: 'Rol del especialista',
+      instruction: 'Describe con tus palabras cuál es el objetivo fundamental del especialista en cuidados del adulto mayor.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('autonom') ||
+          v.includes('calidad de vida') ||
+          v.includes('bienestar') ||
+          v.includes('cuidado')
+        );
+      },
+      tutor: 'Usá expresiones como “favorecer e incrementar la autonomía personal”.',
+      explanation: 'El módulo resume que el objetivo central es apoyar al adulto mayor para conservar autonomía, roles y calidad de vida en su entorno.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Sobrecarga',
+      title: 'Sobrecarga del cuidador',
+      instruction: 'Selecciona factores que contribuyen a la sobrecarga del cuidador.',
+      items: [
+        { text: 'Enfermedades crónicas y progresivas del adulto mayor', correct: true },
+        { text: 'Dedicación casi exclusiva al cuidado', correct: true },
+        { text: 'Abandono de necesidades personales del cuidador', correct: true },
+        { text: 'Distribución equitativa de tareas en la familia', correct: false }
+      ],
+      tutor: 'El módulo explica cómo la tarea puede volverse agotadora y estresante.',
+      explanation: 'La sobrecarga física, psicológica y social aparece cuando el cuidador deja de lado su propia salud y bienestar.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Estrés',
+      title: 'Manejo del estrés del cuidador',
+      instruction: 'Marca en verde recomendaciones del módulo para manejar el estrés.',
+      items: [
+        { text: 'Informarse sobre las afecciones del paciente', color: 'green' },
+        { text: 'Aprender técnicas de atención y cuidado', color: 'green' },
+        { text: 'Buscar ayuda en familia, amistades y comunidad', color: 'green' },
+        { text: 'Descuidar la propia salud para priorizar siempre al otro', color: 'red' }
+      ],
+      tutor: 'Cuidar también incluye cuidar de sí mismo.',
+      explanation: 'Conocimiento, apoyo social y autocuidado son claves para reducir el impacto del estrés en cuidadores.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Información útil',
+      title: 'Información relevante sobre el adulto mayor',
+      instruction: 'Selecciona datos que conviene relevar según el módulo.',
+      items: [
+        { text: 'Ambiente social, tipo de residencia y red de vínculos', correct: true },
+        { text: 'Condiciones económicas y papel familiar (si aporta o depende)', correct: true },
+        { text: 'Percepción personal sobre sus capacidades y problemas', correct: true },
+        { text: 'Solo diagnósticos médicos sin contexto social', correct: false }
+      ],
+      tutor: 'Es una mirada integral: social, económica, personal y sanitaria.',
+      explanation: 'Conocer entorno, recursos y percepciones del adulto mayor permite adaptar mejor la intervención.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Prevención',
+      title: 'Función de prevención',
+      instruction: 'Marca en verde ejemplos de acciones preventivas.',
+      items: [
+        { text: 'Detectar signos tempranos de deterioro físico o cognitivo', color: 'green' },
+        { text: 'Ignorar cambios leves hasta que se agraven', color: 'red' },
+        { text: 'Observar señales de aislamiento social o tristeza sostenida', color: 'green' },
+        { text: 'Prestar atención a riesgos de caídas en el hogar', color: 'green' }
+      ],
+      tutor: 'Asociá prevención con advertencia y detección precoz de riesgos.',
+      explanation: 'La prevención busca anticipar deterioros bio-psico-sociales y activar respuestas a tiempo.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Educación',
+      title: 'Función educativa',
+      instruction: 'Selecciona elementos incluidos en la función educativa del especialista.',
+      items: [
+        { text: 'Transmitir conocimientos sobre cuidados y autocuidados', correct: true },
+        { text: 'Informar sobre recursos y servicios comunitarios', correct: true },
+        { text: 'Desmitificar prejuicios y estereotipos sobre la vejez', correct: true },
+        { text: 'Reservar la información solo para profesionales', correct: false }
+      ],
+      tutor: 'La educación se dirige al adulto mayor y a su familia.',
+      explanation: 'La función educativa busca empoderar al entorno con información clara y útil.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Promoción',
+      title: 'Función de promoción',
+      instruction: 'Marca en verde acciones que corresponden a la promoción.',
+      items: [
+        { text: 'Identificar capacidades y conductas resilientes', color: 'green' },
+        { text: 'Focalizar solo en limitaciones y déficits', color: 'red' },
+        { text: 'Estimular integración social y participación', color: 'green' },
+        { text: 'Reconocer y reforzar los logros del adulto mayor', color: 'green' }
+      ],
+      tutor: 'Promoción es mirar potencialidades, no solo problemas.',
+      explanation: 'La promoción impulsa recursos personales y sociales para mejorar calidad de vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Asistencia',
+      title: 'Función de asistencia',
+      instruction: 'Selecciona enunciados correctos.',
+      items: [
+        { text: 'Apoyar en actividades de la vida diaria según necesidades', correct: true },
+        { text: 'Entrenar al adulto en tareas que aún puede aprender o recuperar', correct: true },
+        { text: 'Hacer todo por la persona, sin dejarle participar', correct: false },
+        { text: 'Orientar en la rehabilitación posible según cada caso', correct: true }
+      ],
+      tutor: 'Asistir no es anular, es ayudar y entrenar.',
+      explanation: 'La asistencia se orienta a apoyar y adiestrar para maximizar la autonomía en cada contexto.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Familia',
+      title: 'Familia y cuidador',
+      instruction: 'Marca en verde afirmaciones coherentes con el módulo.',
+      items: [
+        { text: 'La familia puede sentirse desbordada, culpable o sola ante la vejez de sus mayores', color: 'green' },
+        { text: 'El cuidador debe ignorar las vivencias familiares para ser neutral', color: 'red' },
+        { text: 'La familia suele necesitar contención afectiva e información', color: 'green' },
+        { text: 'El cuidador puede ayudar a canalizar demandas y emociones', color: 'green' }
+      ],
+      tutor: 'El texto describe múltiples reacciones familiares ante la necesidad de ayuda.',
+      explanation: 'Comprender las vivencias familiares permite una intervención más empática y eficaz.'
+    },
+    {
+      type: 'text',
+      badge: 'Distancia',
+      title: 'Riesgos de mala distancia',
+      instruction: 'Explica brevemente qué problemas puede generar estar “demasiado cerca” o “demasiado lejos” del adulto mayor en la relación de cuidado.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('paternal') ||
+          v.includes('fr') ||
+          v.includes('distancia') ||
+          v.includes('infantil')
+        );
+      },
+      tutor: 'Mencioná paternalismo, infantilización y apoyo despersonalizado.',
+      explanation: 'El módulo advierte que tanto la extrema cercanía como la excesiva distancia dañan autonomía, confianza y detección de necesidades.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Vínculo',
+      title: 'Construcción del vínculo',
+      instruction: 'Estás comenzando a cuidar a un adulto mayor con el que no tenés historia previa. ¿Qué pasos seguirías para construir un vínculo de confianza y respeto?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('escucha') ||
+          v.includes('empati') ||
+          v.includes('inform') ||
+          v.includes('respeto')
+        );
+      },
+      tutor: 'Incluí escucha activa, explicación de tu rol y respeto por sus tiempos.',
+      explanation: 'La construcción del vínculo se basa en empatía, calidez, comunicación clara y reconocimiento de la singularidad del otro.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Paternalismo',
+      title: 'Riesgo de paternalismo',
+      instruction: 'Marca en verde conductas que indican un cuidado paternalista (a evitar).',
+      items: [
+        { text: 'Tomar decisiones sin consultar al adulto mayor “por su bien”', color: 'green' },
+        { text: 'Hablarle en diminutivos y como si fuera un niño', color: 'green' },
+        { text: 'No explicarle lo que se va a hacer en su cuidado', color: 'green' },
+        { text: 'Ofrecer ayuda pero respetar sus decisiones cuando puede tomarlas', color: 'red' }
+      ],
+      tutor: 'El módulo señala que el paternalismo obstaculiza la autonomía.',
+      explanation: 'Tratar al adulto como incapaz para decidir favorece su infantilización y pérdida de autoestima.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Familia epileptoide',
+      title: 'Escenario: familia epileptoide',
+      instruction: 'Selecciona situaciones que pueden aparecer en una familia de tipo epileptoide.',
+      items: [
+        { text: 'Sobreprotección y dificultad para aceptar ayuda externa', correct: true },
+        { text: 'Competencia con el cuidador por quién cuida “mejor”', correct: true },
+        { text: 'Resistencia a cambios en la rutina y roles fijos', correct: true },
+        { text: 'Alta autonomía y distancia emocional entre miembros', correct: false }
+      ],
+      tutor: 'Usá la tipología familiar para anticipar reacciones ante tu presencia.',
+      explanation: 'En familias muy fusionadas, la incorporación del cuidador puede vivirse como amenaza y requerir trabajo de alianza.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Familia esquizoide',
+      title: 'Escenario: familia esquizoide',
+      instruction: 'Marca en verde características típicas de una familia esquizoide.',
+      items: [
+        { text: 'Poca comunicación afectiva entre sus miembros', color: 'green' },
+        { text: 'Tendencia al abandono y gran distancia emocional', color: 'green' },
+        { text: 'Exceso de presencia y sobreprotección', color: 'red' },
+        { text: 'Delegación casi total del cuidado en el especialista', color: 'green' }
+      ],
+      tutor: 'Estos grupos suelen depositar muchas responsabilidades en el cuidador.',
+      explanation: 'La desafección y la autonomía precoz marcan la relación con el adulto mayor y el cuidador.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Hipocondríaca',
+      title: 'Escenario: familia hipocondríaca',
+      instruction: 'Selecciona rasgos posibles de una familia hipocondríaca.',
+      items: [
+        { text: 'Enfermedad y muerte como eje central del discurso familiar', correct: true },
+        { text: 'Demanda centrada casi exclusivamente en el cuidado físico', correct: true },
+        { text: 'Riesgo de automedicación y uso inadecuado de fármacos', correct: true },
+        { text: 'Relaciones familiares flexibles y adaptadas', correct: false }
+      ],
+      tutor: 'El especialista debe vigilar riesgos de sobretratamiento y ansiedad excesiva.',
+      explanation: 'En estos casos, la tarea incluye contención y educación sobre enfermedad y tratamiento.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Familia adaptada',
+      title: 'Escenario: familia con respuestas adaptadas',
+      instruction: 'Marca en verde elementos propios de una familia con respuestas adaptadas.',
+      items: [
+        { text: 'Roles diferenciados y flexibles', color: 'green' },
+        { text: 'Capacidad de escucha y aprendizaje', color: 'green' },
+        { text: 'Espacio para que el cuidador ejerza su rol sin sustituir a la familia', color: 'green' },
+        { text: 'Negación rígida de todo cambio', color: 'red' }
+      ],
+      tutor: 'En estas familias el trabajo suele ser más fluido y colaborativo.',
+      explanation: 'Una familia adaptada integra al cuidador como apoyo, manteniendo su responsabilidad y vínculos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Vida cotidiana',
+      title: 'Mejorar la vida cotidiana',
+      instruction: 'Selecciona intervenciones que mejoran la vida cotidiana del adulto mayor.',
+      items: [
+        { text: 'Favorecer independencia en actividades significativas', correct: true },
+        { text: 'Prevenir disfunciones en AVD e instrumentales', correct: true },
+        { text: 'Promover salud y participación para mejor calidad de vida', correct: true },
+        { text: 'Decidir todas las actividades sin considerar sus intereses', correct: false }
+      ],
+      tutor: 'Relacioná salud funcional con adulto–ocupación–entorno.',
+      explanation: 'El módulo define salud funcional como capacidad para desempeñarse en la vida diaria, más allá de diagnósticos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación',
+      title: 'Comunicación cotidiana',
+      instruction: 'Marca en verde buenas prácticas de comunicación según el módulo.',
+      items: [
+        { text: 'Evitar suponer y preguntar siempre que haya dudas', color: 'green' },
+        { text: 'Desarrollar empatía, “ponerse en los zapatos” del adulto', color: 'green' },
+        { text: 'Cortar relatos y anécdotas porque “no importan”', color: 'red' },
+        { text: 'Aprovechar los recuerdos para aprender y vincularse', color: 'green' }
+      ],
+      tutor: 'Recordá que también comunicás con gestos y silencios.',
+      explanation: 'La comunicación humana, verbal y no verbal, estructura el vínculo y la cooperación en el cuidado.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Seguridad',
+      title: 'Prevención de accidentes en el hogar',
+      instruction: 'Selecciona acciones para reducir riesgos en el entorno.',
+      items: [
+        { text: 'Revisar distribución de muebles y objetos', correct: true },
+        { text: 'Retirar alfombras sueltas y cables en zonas de paso', correct: true },
+        { text: 'Garantizar buena iluminación y superficies antideslizantes', correct: true },
+        { text: 'Mantener objetos necesarios fuera de su alcance', correct: false }
+      ],
+      tutor: 'El entorno debe ser seguro, accesible y estimulante.',
+      explanation: 'Un ambiente adaptado facilita independencia y disminuye caídas y otros accidentes.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Tiempo del cuidador',
+      title: 'Cuidado del cuidador',
+      instruction: 'Marca en verde decisiones saludables para el propio cuidador.',
+      items: [
+        { text: 'Reservar tiempos de descanso y vida personal', color: 'green' },
+        { text: 'Buscar espacios de apoyo y supervisión', color: 'green' },
+        { text: 'Sentirse culpable por necesitar tiempo libre', color: 'red' },
+        { text: 'Consultar al médico cuando su propia salud se resiente', color: 'green' }
+      ],
+      tutor: 'El módulo enfatiza que el mejor sostén para el cuidador es poder cuidarse a sí mismo.',
+      explanation: 'El bienestar del cuidador impacta directamente en la calidad del cuidado brindado al adulto mayor.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Valoración',
+      title: 'Valoración inicial del adulto mayor',
+      instruction: 'Selecciona aspectos a valorar al inicio del cuidado.',
+      items: [
+        { text: 'Fragilidad física (movilidad, equilibrio, capacidad aeróbica)', correct: true },
+        { text: 'Función cognitiva (memoria, atención, comprensión)', correct: true },
+        { text: 'Estado nutricional y peso', correct: true },
+        { text: 'Solo el diagnóstico médico sin observar la vida diaria', correct: false }
+      ],
+      tutor: 'La valoración holística orienta el plan de cuidados.',
+      explanation: 'El módulo propone centrar la mirada en capacidades y vulnerabilidades físicas, cognitivas, afectivas y sociales.'
+    },
+    {
+      type: 'traffic',
+      badge: 'AVD',
+      title: 'Apoyo en AVD básicas',
+      instruction: 'Marca en verde prácticas correctas al ayudar en AVD.',
+      items: [
+        { text: 'Respetar el ritmo del adulto y dejar que participe', color: 'green' },
+        { text: 'Hacer todo lo más rápido posible sin explicaciones', color: 'red' },
+        { text: 'Adaptar el apoyo según sus limitaciones y habilidades', color: 'green' },
+        { text: 'Mantener su intimidad durante el aseo y vestido', color: 'green' }
+      ],
+      tutor: 'Pensá en vestirse, bañarse, higiene, desplazamiento y alimentación.',
+      explanation: 'El objetivo es apoyar sin anular, cuidando dignidad y seguridad.'
+    },
+    {
+      type: 'checklist',
+      badge: 'AIVD',
+      title: 'Actividades instrumentales',
+      instruction: 'Selecciona actividades instrumentales descritas como importantes.',
+      items: [
+        { text: 'Manejar dinero y administrar la medicación', correct: true },
+        { text: 'Usar el teléfono y el transporte', correct: true },
+        { text: 'Hacer compras, limpieza y preparación de alimentos', correct: true },
+        { text: 'Solo dormir y comer', correct: false }
+      ],
+      tutor: 'Recordá que las AIVD requieren un nivel de organización mayor.',
+      explanation: 'Las AIVD son claves para la autonomía en el hogar y la comunidad, y pueden fallar por dificultades en subtareas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Subtareas',
+      title: 'Subtareas en AIVD',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'Cada AIVD puede descomponerse en varias subtareas', color: 'green' },
+        { text: 'El fracaso en una subtarea puede llevar a abandonar toda la actividad', color: 'green' },
+        { text: 'No hace falta analizar subtareas, solo el resultado final', color: 'red' },
+        { text: 'El cuidador puede apoyar solo en la subtarea que falla', color: 'green' }
+      ],
+      tutor: 'El ejemplo de preparar la comida ilustra bien este enfoque.',
+      explanation: 'Analizar subtareas permite diseñar apoyos específicos para mantener la mayor independencia posible.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Entorno',
+      title: 'Ajustes en el entorno',
+      instruction: 'Selecciona intervenciones adecuadas sobre el entorno físico.',
+      items: [
+        { text: 'Ubicar objetos de uso frecuente a una altura accesible', correct: true },
+        { text: 'Dejar el tejido o actividades de ocio visibles y a mano', correct: true },
+        { text: 'Cambiar el hogar sin consultar al adulto mayor', correct: false },
+        { text: 'Asegurar que el hogar sea seguro y confortable', correct: true }
+      ],
+      tutor: 'La disposición de los objetos puede invitar o desanimar la acción.',
+      explanation: 'Cualquier intervención ambiental debe consensuarse con la persona, buscando seguridad y estímulo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Medicaciones',
+      title: 'Apoyo con la medicación',
+      instruction: 'Marca en verde buenas prácticas al colaborar con la medicación.',
+      items: [
+        { text: 'Estar al tanto de la toma de medicamentos y horarios', color: 'green' },
+        { text: 'Avisar si se observan efectos adversos o cambios de estado', color: 'green' },
+        { text: 'Modificar la dosis por decisión propia', color: 'red' },
+        { text: 'Ayudar a organizar pastilleros o recordatorios', color: 'green' }
+      ],
+      tutor: 'El texto menciona controlar tomas y avisar ante agravamiento del estado.',
+      explanation: 'La supervisión responsable de la medicación reduce riesgos de olvidos, duplicaciones y reacciones adversas.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Relación con la familia',
+      title: 'Trabajo cotidiano con la familia',
+      instruction: 'Selecciona acciones apropiadas con la familia del adulto mayor.',
+      items: [
+        { text: 'Mantenerlos informados sobre la situación del adulto', correct: true },
+        { text: 'Promover su participación en el cuidado cuando sea posible', correct: true },
+        { text: 'Construir una relación de cooperación y respeto mutuo', correct: true },
+        { text: 'Tomar partido en conflictos familiares', correct: false }
+      ],
+      tutor: 'El especialista es red de apoyo, no árbitro de la familia.',
+      explanation: 'El módulo sugiere mantener buenas relaciones con la familia para mejorar la red de sostén.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Registro',
+      title: 'Registro y comunicación',
+      instruction: 'Marca en verde prácticas correctas de registro y comunicación con el equipo.',
+      items: [
+        { text: 'Informar al médico o equipo ante agravamiento del estado', color: 'green' },
+        { text: 'Compartir observaciones sobre cambios físicos o emocionales', color: 'green' },
+        { text: 'Guardar para sí información relevante por vergüenza', color: 'red' },
+        { text: 'Seguir indicaciones profesionales y aclarar dudas', color: 'green' }
+      ],
+      tutor: 'Pensá en vos como parte de una red interdisciplinaria.',
+      explanation: 'El especialista es un observador privilegiado y debe canalizar información hacia el equipo de salud.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Autonomía',
+      title: 'Promoción de la autonomía',
+      instruction: 'Selecciona ejemplos concretos de fomento de la autonomía.',
+      items: [
+        { text: 'Preguntar cómo prefiere hacer las cosas y respetar sus elecciones', correct: true },
+        { text: 'Animarlo a participar en decisiones sobre rutina y actividades', correct: true },
+        { text: 'Suplantarlo en todas las decisiones “para evitarle problemas”', correct: false },
+        { text: 'Planificar actividades que respondan a sus intereses', correct: true }
+      ],
+      tutor: 'Autonomía también es poder elegir y opinar.',
+      explanation: 'El respeto por deseos y preferencias forma parte del trato digno y promotor de autonomía.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Ética',
+      title: 'Ética en el cuidado',
+      instruction: 'Marca en verde conductas acordes a la ética profesional.',
+      items: [
+        { text: 'Mantener confidencialidad sobre la información del adulto', color: 'green' },
+        { text: 'Respetar creencias, cultura y decisiones personales', color: 'green' },
+        { text: 'Usar información privada para hacer chistes o comentarios', color: 'red' },
+        { text: 'Reflexionar sobre el impacto de sus actos en la dignidad del adulto', color: 'green' }
+      ],
+      tutor: 'El módulo resume el perfil con responsabilidad, confidencialidad y ética.',
+      explanation: 'La ética atraviesa todas las decisiones y protege los derechos de la persona mayor.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
